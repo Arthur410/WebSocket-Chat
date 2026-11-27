@@ -10,6 +10,7 @@ header {
 
 #messages {
     margin-left: 1em;
+    overflow-wrap: anywhere;
     list-style: none;
 }
 
@@ -22,7 +23,6 @@ input, label {
 }
 
 input {
-    outline: none;
     border: none;
     background-color: black;
     color: white;
@@ -31,10 +31,23 @@ input {
     font-size: 1.5em;
     font-family: 'Consolas', monospace;
     flex: 1;
+    min-width: 0;
 }
 
-label {
-    display: block;
-    padding: 1em .5em;
-    font-size: 1.5em;
+button {
+    align-self: center;
+    padding: .5em;
+}
+
+input:focus-visible,
+button:focus-visible {
+    outline: 2px solid skyblue;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
 }

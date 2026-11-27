@@ -2,23 +2,24 @@
 <html lang="ru">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="minimum-scale=1.0, width=device-width, maximum-scale=1.0, user-scalable=no">
-    <title>WebSocket</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Чат на WebSocket</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 <header>
-    <h1>Пример Web-socket`а</h1>
-    <span id="status">Offline</span>
+    <h1>Чат на WebSocket</h1>
+    <span id="status" role="status">Подключение…</span>
 </header>
 
 <main>
-    <ul id="messages"></ul>
+    <ul id="messages" aria-label="Сообщения чата" role="log"></ul>
 
     <form id="form">
-        <label for="message">&gt;</label>
-        <input type="text" id="input" required autofocus autocomplete="off">
+        <label for="input" class="sr-only">Сообщение</label>
+        <input type="text" id="input" required autofocus maxlength="1000" autocomplete="off">
+        <button type="submit" id="send" disabled>Отправить</button>
     </form>
 </main>
 
